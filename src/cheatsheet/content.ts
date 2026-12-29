@@ -1,4 +1,6 @@
-// Cheat sheet content, both languages. Each row: [syntax, meaning].
+// Cheat sheet content, in every language. Each row: [syntax, meaning].
+import type { LocaleId } from '../../shared/protocol';
+
 export interface CheatSheet {
   title: string;
   lead: string;
@@ -16,7 +18,7 @@ const SYNTAX = {
   misc: ["'''  thematic break", '<<<  page break', 'toc::[]  (with :toc: macro)', '<1> callout after a code block\n----\nline // <1>\n----\n<1> Explanation', 'ifdef::attr[]\nconditional\nendif::[]', ':attribute!:  unsets an attribute'],
 };
 
-export const CHEAT_SHEET: Record<'en' | 'pt-BR', CheatSheet> = {
+export const CHEAT_SHEET: Record<LocaleId, CheatSheet> = {
   en: {
     title: 'AsciiDoc cheat sheet',
     lead: 'The syntax that the Tootega editor reads and writes. In Visual mode most of it comes from the toolbar; in Code mode you type it.',
@@ -43,6 +45,20 @@ export const CHEAT_SHEET: Record<'en' | 'pt-BR', CheatSheet> = {
       { title: 'Tabelas', rows: [[SYNTAX.tables[0], 'Tabela; a primeira linha é cabeçalho quando uma linha em branco a segue.'], [SYNTAX.tables[1], 'Larguras das colunas e opções.'], [SYNTAX.tables[2], 'Mesclagens, alinhamento e estilos de célula.'], [SYNTAX.tables[3], 'Tabelas CSV e DSV.']] },
       { title: 'Diversos', rows: [[SYNTAX.misc[0], 'Quebra temática (linha horizontal).'], [SYNTAX.misc[1], 'Quebra de página.'], [SYNTAX.misc[2], 'Sumário no lugar do macro.'], [SYNTAX.misc[3], 'Chamadas no código.'], [SYNTAX.misc[4], 'Conteúdo condicional.'], [SYNTAX.misc[5], 'Remover um atributo.']] },
       { title: 'Fórmulas (STEM)', rows: [[SYNTAX.stem[0], 'Fórmula inline: `stem:[]` segue o atributo `:stem:` do documento; `latexmath:[]` e `asciimath:[]` fixam a notação.'], [SYNTAX.stem[1], 'Bloco de fórmula (também `[latexmath]` ou `[asciimath]`).'], [SYNTAX.stem[2], 'Notação padrão de `stem` (vazio ou ausente = AsciiMath).']] },
+    ],
+  },
+  es: {
+    title: 'Hoja de referencia de AsciiDoc',
+    lead: 'La sintaxis que el editor Tootega lee y escribe. En el modo Visual casi todo sale de la barra de herramientas; en el modo Código la escribe usted.',
+    sections: [
+      { title: 'Documento y secciones', rows: [[SYNTAX.header[0], 'Encabezado: título, línea de autor, línea de revisión, atributos (sin línea en blanco entre ellos).'], [SYNTAX.header[1], 'Secciones: `==` es el nivel 1 (el título del documento es `=`).'], [SYNTAX.header[2], 'Título y atributos del bloque en las líneas de encima.'], [SYNTAX.header[3], 'Anclas y referencias cruzadas, dentro del documento y entre documentos.']] },
+      { title: 'Formato en línea', rows: [[SYNTAX.inline[0], 'Negrita, cursiva, monoespaciado, resaltado.'], [SYNTAX.inline[1], 'Superíndice y subíndice.'], [SYNTAX.inline[2], 'Roles (estilos) en un fragmento.'], [SYNTAX.inline[3], 'Enlaces: URL, archivo, correo.'], [SYNTAX.inline[4], 'Imagen en línea.'], [SYNTAX.inline[5], 'Nota al pie.'], [SYNTAX.inline[6], 'Tecla, botón y menú (necesita `:experimental:`).'], [SYNTAX.inline[7], 'Referencia a un atributo; salto de línea forzado.'], [SYNTAX.inline[8], 'Sustituciones de caracteres.']] },
+      { title: 'Listas y bloques', rows: [[SYNTAX.blocks[0], 'Listas con viñetas (anide con más `*`).'], [SYNTAX.blocks[1], 'Listas numeradas.'], [SYNTAX.blocks[2], 'Lista de tareas.'], [SYNTAX.blocks[3], 'Lista de descripción.'], [SYNTAX.blocks[4], 'Bloque de código con lenguaje.'], [SYNTAX.blocks[5], 'Bloque de código cercado (estilo Markdown).'], [SYNTAX.blocks[6], 'Bloque literal.'], [SYNTAX.blocks[7], 'Bloque de ejemplo.'], [SYNTAX.blocks[8], 'Barra lateral.'], [SYNTAX.blocks[9], 'Cita con atribución.'], [SYNTAX.blocks[10], 'Bloque abierto (contenedor genérico).'], [SYNTAX.blocks[11], 'Paso directo (sale tal cual).'], [SYNTAX.blocks[12], 'Bloque de comentario.'], [SYNTAX.blocks[13], 'Comentario de línea.']] },
+      { title: 'Avisos', rows: [[SYNTAX.admonitions[0], 'Avisos de un párrafo.'], [SYNTAX.admonitions[1], 'Aviso con varios bloques.']] },
+      { title: 'Imágenes, medios e inclusiones', rows: [[SYNTAX.media[0], 'Imagen en bloque con texto alternativo, ancho y alto.'], [SYNTAX.media[1], 'Imagen con leyenda y alineación.'], [SYNTAX.media[2], 'Vídeo (archivo local o id de YouTube).'], [SYNTAX.media[3], 'Incluir otro archivo, una región marcada, un intervalo de líneas; desplazar los niveles de título.']] },
+      { title: 'Tablas', rows: [[SYNTAX.tables[0], 'Tabla; la primera fila es encabezado cuando la sigue una línea en blanco.'], [SYNTAX.tables[1], 'Anchos de columna y opciones.'], [SYNTAX.tables[2], 'Combinaciones, alineación y estilos de celda.'], [SYNTAX.tables[3], 'Tablas CSV y DSV.']] },
+      { title: 'Varios', rows: [[SYNTAX.misc[0], 'Separador temático (línea horizontal).'], [SYNTAX.misc[1], 'Salto de página.'], [SYNTAX.misc[2], 'Tabla de contenido donde está la macro.'], [SYNTAX.misc[3], 'Llamadas en el código.'], [SYNTAX.misc[4], 'Contenido condicional.'], [SYNTAX.misc[5], 'Eliminar un atributo.']] },
+      { title: 'Fórmulas (STEM)', rows: [[SYNTAX.stem[0], 'Fórmula en línea: `stem:[]` sigue el atributo `:stem:` del documento; `latexmath:[]` y `asciimath:[]` fijan la notación.'], [SYNTAX.stem[1], 'Bloque de fórmula (también `[latexmath]` o `[asciimath]`).'], [SYNTAX.stem[2], 'Notación predeterminada de `stem` (vacío o ausente = AsciiMath).']] },
     ],
   },
 };

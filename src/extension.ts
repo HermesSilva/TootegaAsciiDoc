@@ -7,7 +7,7 @@ import { registerExportCommands } from './export/registerExportCommands';
 import { registerCheatSheet } from './cheatsheet/registerCheatSheet';
 import { registerNewDocument } from './commands/newDocument';
 import { registerOpenShowcase } from './commands/openShowcase';
-import { toggleLocale } from './i18n/host';
+import { inTootegaIde, toggleLocale } from './i18n/host';
 import { disposeLogger, log, setDebugLogging } from './util/logger';
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -57,6 +57,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('tootegaAsciidoc.mode.split', () => editor.setMode('split')),
     vscode.commands.registerCommand('tootegaAsciidoc.toggleStructure', () => editor.toggleStructure()),
     vscode.commands.registerCommand('tootegaAsciidoc.toggleLanguage', async () => {
+      if (inTootegaIde()) return void vscode.commands.executeCommand('workbench.action.configureLocale');
       const locale = await toggleLocale();
       vscode.window.setStatusBarMessage(vscode.l10n.t('Language: {0}', locale), 3000);
     }),

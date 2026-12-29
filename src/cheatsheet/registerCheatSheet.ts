@@ -1,5 +1,6 @@
 // The AsciiDoc cheat sheet: a webview with the syntax every author forgets, in the interface language.
 import * as vscode from 'vscode';
+import type { LocaleId } from '../../shared/protocol';
 import { resolveLocale } from '../i18n/host';
 import { makeNonce } from '../util/nonce';
 import { CHEAT_SHEET } from './content';
@@ -22,7 +23,7 @@ export function registerCheatSheet(context: vscode.ExtensionContext): void {
   );
 }
 
-function html(locale: 'en' | 'pt-BR'): string {
+function html(locale: LocaleId): string {
   const sheet = CHEAT_SHEET[locale];
   const nonce = makeNonce();
   const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

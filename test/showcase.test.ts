@@ -1,6 +1,6 @@
 // The showcase documents that ship with the extension (media/showcase) must parse in the editor engine without
 // warnings, survive a visual edit (parse → serialize → parse is stable and keeps the constructs the model does not
-// represent) and convert through the AsciiDocConverter .wasm without errors — in both languages.
+// represent) and convert through the AsciiDocConverter .wasm without errors — in every language.
 import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -10,7 +10,7 @@ import { ExportFormat, WASM_FILE } from '../src/export/abi';
 import { WasmConverter } from '../src/export/wasmConverter';
 
 const root = path.resolve(__dirname, '..');
-const docs = [path.join(root, 'media', 'showcase', 'pt-BR', 'exemplo-completo.adoc'), path.join(root, 'media', 'showcase', 'en', 'showcase.adoc')];
+const docs = [path.join(root, 'media', 'showcase', 'pt-BR', 'exemplo-completo.adoc'), path.join(root, 'media', 'showcase', 'en', 'showcase.adoc'), path.join(root, 'media', 'showcase', 'es', 'ejemplo-completo.adoc')];
 const wasmDir = [path.join(root, 'dist'), path.resolve(root, '..', 'AsciiDocConverter', 'Dist')].find((d) => fs.existsSync(path.join(d, WASM_FILE)));
 
 /** Lines the editor model does not represent and must therefore carry through a visual edit untouched. */

@@ -4,12 +4,15 @@ import type { LocaleId } from '../../../shared/protocol';
 import type { TextosDoEditorAsciiDoc } from '@core/components/asciidoc';
 import { en, type Strings } from './en';
 import { ptBR } from './pt-br';
+import { es } from './es';
 import { engineTextsEn } from './engine-en';
+import { engineTextsEs } from './engine-es';
 
-const catalogs: Record<LocaleId, Partial<Strings>> = { en, 'pt-BR': ptBR };
+const catalogs: Record<LocaleId, Partial<Strings>> = { en, 'pt-BR': ptBR, es };
 
 export function normalizeLocale(raw: string | undefined): LocaleId {
-  return raw && raw.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+  const own = raw?.toLowerCase().slice(0, 2);
+  return own === 'pt' ? 'pt-BR' : own === 'es' ? 'es' : 'en';
 }
 
 export function createTranslator(locale: LocaleId) {
@@ -25,7 +28,7 @@ export function createTranslator(locale: LocaleId) {
 
 export type Translator = ReturnType<typeof createTranslator>;
 
-/** The engine speaks pt-BR by default; for English the webview injects the full catalogue. */
+/** The engine speaks pt-BR by default; for the others the webview injects the full catalogue. */
 export function engineTexts(locale: LocaleId): TextosDoEditorAsciiDoc | undefined {
-  return locale === 'en' ? engineTextsEn : undefined;
+  return locale === 'en' ? engineTextsEn : locale === 'es' ? engineTextsEs : undefined;
 }

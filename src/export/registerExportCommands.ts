@@ -59,6 +59,7 @@ async function exportDocument(uri: vscode.Uri, info: FormatInfo, converter: Conv
   if (!target) return;
 
   const options: Record<string, unknown> = {
+    // the converter speaks these two
     idioma: resolveLocale() === 'pt-BR' ? 'pt-BR' : 'en',
     atributos: cfg.get<Record<string, string>>('export.attributes', {}),
   };

@@ -1,0 +1,2 @@
+Este párrafo viene de `partes/anidado.adoc`, incluido por `partes/incluido.adoc` con una ruta relativa a él: el caso
+que el conversor resuelve por el origen de la directiva.

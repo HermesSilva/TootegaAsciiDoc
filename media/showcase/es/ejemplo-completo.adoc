@@ -1,0 +1,514 @@
+= Ejemplo completo de AsciiDoc: todos los elementos
+Equipo Tootega <contato@tootega.com.br>; Revisión Técnica <revisao@tootega.com.br>
+v1.0, 2026-12-29: primera edición del ejemplo
+:toc:
+:toclevels: 3
+:sectnums:
+:sectanchors:
+:experimental:
+:imagesdir: ../images
+:icons: font
+:producto: Tootega AsciiDoc
+:version-minima: 1.97
+:nota-promo!:
+:description: Un documento que usa todos los tipos de elemento de AsciiDoc en el editor Tootega.
+:keywords: asciidoc, ejemplo, editor, wysiwyg
+
+// Este archivo viene con la extensión. Edítelo con libertad: es una copia, y el comando que abre el ejemplo
+// siempre restaura el original.
+
+[.lead]
+Este documento es el mapa del territorio: cada sección muestra un tipo de elemento de AsciiDoc, con las variaciones que
+{producto} lee y escribe. Cambie entre *Visual*, *Código* y *Dividido* (kbd:[Ctrl+Alt+1], kbd:[Ctrl+Alt+2],
+kbd:[Ctrl+Alt+3]) y vea el mismo contenido por los dos lados.
+
+Este preámbulo está antes de la primera sección. La tabla de contenido de arriba viene de `:toc:`; los números de las
+secciones, de `:sectnums:`. La línea de autor tiene dos autores separados por `;` y la de revisión tiene versión, fecha y nota.
+
+== Texto y formato en línea
+
+Texto normal con *negrita*, _cursiva_, `monoespaciado`, #resaltado#, ^superíndice^ y ~subíndice~. Las formas
+**no** restringidas funcionan dentro de las pa**lab**ras, con __cur__siva y ``mono``espaciado. Los roles dan estilo a un
+fragmento: [.underline]#subrayado#, [.line-through]#tachado#, [.big]#grande# y [.small]#pequeño#.
+
+Sustituciones de caracteres: (C) (R) (TM) -- ... -> <- => <= y comillas "`dobles`" y '`simples`'. Entidades e
+intrínsecos: {nbsp}espacio duro, {zwsp}espacio de ancho cero, {deg}, {plus}, {amp}, {lt}, {gt}, {startsb}{endsb},
+{caret}, {tilde}, {backslash}, {backtick}, {cpp}.
+
+Referencia a un atributo: el producto es {producto} y necesita VS Code {version-minima} o posterior. Un atributo eliminado
+desaparece: [{nota-promo}]. La barra invertida escapa: \{producto} queda literal, y también \*sin negrita*.
+
+Salto de línea forzado +
+sigue en la línea siguiente del mismo párrafo.
+
+[%hardbreaks]
+En este párrafo cada salto
+se conserva
+sin el signo más.
+
+Paso directo en línea: +++<u>HTML puro</u>+++ y pass:q[*con* sustituciones]. El literal `+{producto}+` no
+sustituye el atributo.
+
+Una nota al pie.footnote:[El texto de la nota aparece al final del documento publicado.] Una
+reutilizable.footnote:id-nota[Esta nota tiene un id y se puede citar otra vez.] La misma nota citada de nuevo.footnote:id-nota[]
+
+Términos del índice: ((término visible)) y (((término, solo en el índice))) e indexterm:[otro,subtérmino].
+
+=== Enlaces y referencias
+
+Enlace directo: https://asciidoc.org. Con texto: https://docs.asciidoctor.org[Documentación de Asciidoctor]. En una
+ventana nueva: https://tootega.com.br[Tootega^]. Correo: mailto:contato@tootega.com.br[Contacto]. La macro `link:` para un
+archivo local: link:../images/diagrama.png[el diagrama]. Con un rol: https://example.org[ejemplo,role=external].
+
+Referencias cruzadas: <<_listas>>, <<tabla-formatos,la tabla de formatos>>, <<ancla-en-linea>>, xref:_imágenes_y_medios[imágenes]
+y, a otro archivo, xref:partes/incluido.adoc#seccion-incluida[la sección incluida]. Un ancla en línea aquí:
+[[ancla-en-linea]]este fragmento lleva un ancla, y otra con texto: anchor:ancla-con-texto[Etiqueta del ancla].
+
+Elementos de interfaz (necesitan `:experimental:`): kbd:[Ctrl+Shift+P], kbd:[Ctrl+Alt+Del], btn:[Guardar], btn:[Aceptar],
+menu:Archivo[Nuevo archivo > Documento AsciiDoc], menu:Ver[Paleta de comandos].
+
+=== Imagen e icono en línea
+
+Una imagen en la línea image:diagrama.png[diagrama,24] y un icono icon:heart[] icon:save[role=green] (con
+`:icons: font` el icono es un glifo; sin él, texto entre corchetes).
+
+== Listas
+
+=== Sin orden
+
+* Primer elemento
+* Segundo elemento, con continuación
++
+Este párrafo pertenece al segundo elemento gracias al `+` de la línea de arriba.
++
+[source,text]
+----
+También se puede unir un bloque al elemento.
+----
+* Tercer elemento
+** Elemento anidado
+*** Tercer nivel
+**** Cuarto nivel
+***** Quinto nivel
+- Un guion también marca un elemento
+
+.Una lista con título
+[square]
+* Viñeta cuadrada (rol `square`)
+* Otra
+
+=== Ordenadas
+
+. Primer paso
+. Segundo paso
+.. Subpaso (letras)
+... Subsubpaso (romanos)
+.... Cuarto nivel
+. Tercer paso
+
+[start=4]
+. Empieza en cuatro
+. Cinco
+
+[%reversed]
+. Cuenta atrás tres
+. Dos
+. Uno
+
+[loweralpha]
+. a
+. b
+
+[upperroman]
+. Uno
+. Dos
+
+=== Tareas
+
+* [x] Terminada
+* [ ] Pendiente
+* [*] También terminada (asterisco)
+
+=== Descripción
+
+Término:: La definición del término.
+Término largo::
+La definición puede empezar en la línea siguiente.
+Término con bloques::
++
+--
+Un bloque abierto unido, con un párrafo.
+
+Y otro párrafo.
+--
+Término anidado::: Definición de segundo nivel.
+Uno más:::: Tercer nivel.
+
+[horizontal]
+Clave:: Valor al lado, estilo horizontal.
+Otra clave:: Otro valor.
+
+[qanda]
+¿Qué es AsciiDoc?::
+Un lenguaje de marcado ligero para documentación.
+¿Y DocBook?::
+Un XML para publicación, que el conversor también produce.
+
+=== Mezcladas
+
+* Viñeta
+. Numerada dentro de la viñeta
+. Otra numerada
+** Viñeta de segundo nivel
+Término:: dentro de la lista
+
+=== Llamadas
+
+[source,python]
+----
+def sumar(a, b):  # <1>
+    return a + b  # <2>
+----
+<1> La firma de la función.
+<2> El retorno, sin tipo declarado.
+
+== Bloques
+
+=== Párrafos y literales
+
+Un párrafo normal.
+
+ Un párrafo con sangría se convierte en un bloque literal.
+
+[literal]
+Párrafo con estilo literal explícito,
+conserva    espacios y saltos.
+
+....
+Bloque literal delimitado.
+  Conserva la sangría.
+....
+
+=== Código
+
+.Título del bloque de código
+[source,typescript,linenums]
+----
+export function minimalEdit(oldText: string, newText: string): Edit | null {
+  if (oldText === newText) return null;
+  // calcula el prefijo y el sufijo comunes…
+  return { start: 0, end: oldText.length, text: newText };
+}
+----
+
+```json
+{ "mode": "split", "structureOpen": true }
+```
+
+[source,java]
+----
+include::partes/fragmento.java[tag=principal]
+----
+
+[listing]
+----
+Listado sin lenguaje: fuente fija, sin resaltado.
+----
+
+----
+Un bloque delimitado sin estilo también es un listado.
+----
+
+=== Ejemplo, barra lateral y bloque abierto
+
+.Ejemplo con título (recibe "Example 1.")
+====
+Contenido del ejemplo. Puede llevar *formato* y listas:
+
+* uno
+* dos
+====
+
+[%collapsible]
+.Haga clic para expandir
+====
+Ejemplo plegable: cerrado de forma predeterminada.
+====
+
+[%collapsible%open]
+====
+Plegable abierto de forma predeterminada, sin título ("Details").
+====
+
+.Barra lateral
+****
+Contenido relacionado, aparte del texto principal.
+****
+
+--
+Bloque abierto: un contenedor genérico.
+
+Con dos párrafos.
+--
+
+[abstract]
+--
+Bloque abierto con el estilo `abstract`: el resumen del documento.
+--
+
+=== Citas y versos
+
+[quote, Donald Knuth, The Art of Computer Programming]
+____
+La optimización prematura es la raíz de todos los males.
+____
+
+[quote]
+____
+Una cita sin atribución.
+____
+
+"Una cita breve como párrafo, con la sintaxis de comillas."
+-- Autor Anónimo, Fuente de la cita
+
+[verse, Antonio Machado, Proverbios y cantares]
+____
+Caminante, no hay camino,
+se hace camino al andar.
+____
+
+=== Avisos
+
+NOTE: Una nota de párrafo: el contenido es una sola línea.
+
+TIP: Consejo: pulse kbd:[Ctrl+Alt+3] para el modo Dividido.
+
+IMPORTANT: Importante: el documento de VS Code sigue siendo la fuente de la verdad.
+
+WARNING: Advertencia: las imágenes fuera del área de trabajo se deniegan al exportar, salvo que se configure.
+
+CAUTION: Precaución: `:imagesdir:` cambia dónde se buscan las imágenes.
+
+[NOTE]
+.Aviso en bloque, con título
+====
+Puede tener varios párrafos.
+
+* Listas
+* Bloques de código
+
+[source,sh]
+----
+echo "incluso código"
+----
+====
+
+[WARNING]
+.Otro más en bloque
+====
+Con el estilo entre corchetes y el delimitador de ejemplo.
+====
+
+=== Paso directo, STEM y comentarios
+
+++++
+<div style="border:1px dashed gray;padding:.5em">Paso directo en bloque: HTML puro que entra en el HTML tal cual.</div>
+++++
+
+[stem]
+++++
+sqrt(4) = 2
+++++
+
+latexmath:[E = mc^2] en línea, y asciimath:[x^2 + y^2 = z^2].
+
+.Fórmulas LaTeX: suma, integral, matriz y casos
+[latexmath]
+++++
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}, \qquad
+\int_0^1 x^2\,dx = \tfrac{1}{3}, \qquad
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad
+f(x) = \begin{cases} 1 & x > 0 \\ 0 & \text{en otro caso} \end{cases}
+++++
+
+.Fórmula AsciiMath: la ecuación de segundo grado
+[asciimath]
+++++
+x = (-b +- sqrt(b^2 - 4ac))/(2a)
+++++
+
+// Comentario de línea: no se publica.
+
+////
+Comentario en bloque:
+nada de esto se publica.
+////
+
+=== Separadores
+
+Antes del separador temático.
+
+'''
+
+Después del separador temático. Ahora un salto de página:
+
+<<<
+
+Después del salto de página.
+
+== Tablas
+
+[[tabla-formatos]]
+.Formatos de exportación
+[cols="1,3", options="header,footer"]
+|===
+|Formato |Notas
+
+|HTML
+|Independiente, hoja de estilo de Asciidoctor, imágenes incrustadas.
+
+|PDF
+|Lo escribe el propio conversor; no hay nada que instalar.
+
+|Markdown
+|GFM; lo que GFM no puede expresar se degrada con un aviso.
+
+|DocBook 5
+|Para cadenas de publicación.
+
+|Total
+|Cuatro formatos
+|===
+
+.Combinaciones, alineación y estilos de celda
+[cols="^1,<2,>1", width=80%]
+|===
+|Centro |Izquierda |Derecha
+
+2+|Dos columnas combinadas |Normal
+.2+|Dos filas combinadas |a |b
+|c |d
+e|énfasis m|mono s|fuerte
+l|literal
+  con sangría
+h|encabezado a|AsciiDoc dentro de la celda:
+
+* lista
+* en la celda
+|===
+
+.CSV
+[%header,format=csv]
+|===
+Nombre,Valor,Unidad
+Ancho,210,mm
+Alto,297,mm
+|===
+
+.DSV
+[%header,format=dsv,separator=:]
+|===
+clave:valor
+a:1
+b:2
+|===
+
+[%autowidth, frame=ends, grid=rows]
+|===
+|Ancho automático |marco solo arriba y abajo |líneas solo entre filas
+|x |y |z
+|===
+
+[cols="2*", stripes=even]
+|===
+|Dos columnas iguales |Franjas pares
+|a |b
+|===
+
+== Imágenes y medios
+
+.Diagrama de la extensión, con leyenda ("Figure 1.")
+image::diagrama.png[Host de la extensión y webview, 480, align=center, link=https://github.com/HermesSilva/TootegaAsciiDoc]
+
+image::diagrama.png[Pequeña,120,float=right,role=thumb]
+
+Texto al lado de la imagen flotante. La imagen de arriba tiene `float=right` y el rol `thumb`.
+
+image::https://via.placeholder.com/120x40.png?text=remota[Imagen remota, 120, 40]
+
+video::ejemplo.mp4[width=320, poster=diagrama.png]
+
+video::dQw4w9WgXcQ[youtube]
+
+audio::ejemplo.mp3[options="autoplay,loop"]
+
+== Inclusiones y condicionales
+
+include::partes/incluido.adoc[leveloffset=+1]
+
+include::partes/incluido.adoc[tag=resumen]
+
+include::partes/incluido.adoc[lines=3..4]
+
+ifdef::producto[]
+Este párrafo aparece porque `producto` está definido.
+endif::[]
+
+ifndef::atributo-ausente[]
+Este aparece porque `atributo-ausente` NO está definido.
+endif::[]
+
+ifeval::["{version-minima}" == "1.97"]
+Y este porque la comparación del `ifeval` es verdadera.
+endif::[]
+
+ifdef::nota-promo[Condicional de una línea: oculta, el atributo se eliminó.]
+
+:contador-ejemplo: 0
+Contadores: {counter:contador-ejemplo}, {counter:contador-ejemplo}, {counter2:contador-ejemplo}{contador-ejemplo}.
+
+:atributo-nuevo: definido en el cuerpo
+Un atributo definido en el cuerpo vale desde aquí: {atributo-nuevo}.
+
+== Títulos y secciones especiales
+
+=== Nivel 2
+
+==== Nivel 3
+
+===== Nivel 4
+
+====== Nivel 5
+
+[discrete]
+== Título suelto
+
+Un título suelto no abre una sección ni aparece en la tabla de contenido.
+
+[[seccion-con-id]]
+[.rol-seccion]
+=== Sección con id y rol
+
+Se cita como <<seccion-con-id>>.
+
+[appendix]
+== Apéndice
+
+Una sección con el estilo `appendix`: recibe "Appendix A".
+
+[bibliography]
+== Bibliografía
+
+* [[[asciidoc]]] AsciiDoc Language Specification. Eclipse Foundation.
+* [[[asciidoctor]]] Asciidoctor User Manual.
+
+[glossary]
+== Glosario
+
+WYSIWYG:: What You See Is What You Get: lo que ve es lo que obtiene.
+GFM:: GitHub Flavored Markdown.
+
+[colophon]
+== Colofón
+
+Escrito con {producto}, exportado por AsciiDocConverter.
