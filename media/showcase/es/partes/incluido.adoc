@@ -1,0 +1,15 @@
+[[seccion-incluida]]
+= Archivo incluido
+Este archivo entra en `ejemplo-completo.adoc` por `include::partes/incluido.adoc[leveloffset=+1]`: el título de nivel 0
+pasa a ser de nivel 1 al incluirlo.
+
+// tag::resumen[]
+Este párrafo está entre `tag::resumen[]` y `end::resumen[]`, así que también entra solo con
+`include::partes/incluido.adoc[tag=resumen]`.
+// end::resumen[]
+
+== Sección del archivo incluido
+
+Con `leveloffset=+1` esta sección pasa a ser de nivel 2. E incluye otro archivo, por una ruta relativa a ESTE archivo:
+
+include::anidado.adoc[]

@@ -4,18 +4,22 @@ import * as vscode from 'vscode';
 import type { LocaleId } from '../../shared/protocol';
 
 export function normalizeLocale(raw: string | undefined): LocaleId {
-  return raw && raw.toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+  const own = raw?.toLowerCase().slice(0, 2);
+  return own === 'pt' ? 'pt-BR' : own === 'es' ? 'es' : 'en';
 }
 
+/** Inside the Tootega Cube IDE the editor speaks the language of the IDE: the setting counts only elsewhere. */
+export const inTootegaIde = (): boolean => vscode.env.uriScheme === 'tootega-cube-ide';
+
 export function resolveLocale(): LocaleId {
-  const cfg = vscode.workspace.getConfiguration('tootegaAsciidoc').get<string>('language', 'auto');
+  const cfg = inTootegaIde() ? 'auto' : vscode.workspace.getConfiguration('tootegaAsciidoc').get<string>('language', 'auto');
   const raw = cfg && cfg !== 'auto' ? cfg : vscode.env.language;
   return normalizeLocale(raw);
 }
 
-/** Toggles the manual override between pt-BR and English (global setting). */
+/** The next language as the manual override: English, pt-BR, Spanish (global setting). */
 export async function toggleLocale(): Promise<LocaleId> {
-  const next: LocaleId = resolveLocale() === 'pt-BR' ? 'en' : 'pt-BR';
+  const next = ({ en: 'pt-BR', 'pt-BR': 'es', es: 'en' } as const)[resolveLocale()];
   await vscode.workspace.getConfiguration('tootegaAsciidoc').update('language', next, vscode.ConfigurationTarget.Global);
   return next;
 }

@@ -3,10 +3,11 @@
 // before opening, so the user can edit it freely and the packaged original is restored on the next run.
 import * as vscode from 'vscode';
 import { EDITOR_VIEW_TYPE } from '../editor/AsciiDocEditorProvider';
+import type { LocaleId } from '../../shared/protocol';
 import { resolveLocale } from '../i18n/host';
 import { logError } from '../util/logger';
 
-const MAIN_FILE: Record<'en' | 'pt-BR', string> = { en: 'en/showcase.adoc', 'pt-BR': 'pt-BR/exemplo-completo.adoc' };
+const MAIN_FILE: Record<LocaleId, string> = { en: 'en/showcase.adoc', 'pt-BR': 'pt-BR/exemplo-completo.adoc', es: 'es/ejemplo-completo.adoc' };
 
 export function registerOpenShowcase(context: vscode.ExtensionContext): void {
   context.subscriptions.push(

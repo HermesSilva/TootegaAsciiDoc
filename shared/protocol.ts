@@ -4,7 +4,7 @@
 /** Editor mode — the engine's `ModoDoEditor` in English, as the configuration exposes it. */
 export type EditorMode = 'visual' | 'code' | 'split';
 
-export type LocaleId = 'en' | 'pt-BR';
+export type LocaleId = 'en' | 'pt-BR' | 'es';
 
 /** What the webview renders: the full editor or the read-only preview panel. */
 export type ViewKind = 'editor' | 'preview';
