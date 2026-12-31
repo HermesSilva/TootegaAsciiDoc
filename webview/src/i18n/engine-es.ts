@@ -214,6 +214,7 @@ export const engineTextsEs: TextosDoEditorAsciiDoc = {
     tarefaPendente: 'Tarea pendiente',
     inclusao: 'Inclusión',
     abrirArquivoIncluido: 'Abrir el archivo incluido',
+    atributosDaInclusao: 'Atributos de la inclusión',
     imagemNaoCarregada: 'Imagen no cargada: {0}',
     atomoImagem: 'imagen',
     atomoNota: '[nota]',
