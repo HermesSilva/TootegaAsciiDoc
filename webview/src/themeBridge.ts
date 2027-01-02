@@ -9,12 +9,16 @@ interface Rgb {
   r: number;
   g: number;
   b: number;
+  /** Opacity, only when the colour is translucent. */
+  a?: number;
 }
+
+const withAlpha = (rgb: Rgb, a: number): Rgb => (a < 1 ? { ...rgb, a } : rgb);
 
 const NAMED: Record<string, Rgb> = {
   white: { r: 255, g: 255, b: 255 },
   black: { r: 0, g: 0, b: 0 },
-  transparent: { r: 0, g: 0, b: 0 },
+  transparent: { r: 0, g: 0, b: 0, a: 0 },
 };
 
 export function parseColor(value: string): Rgb | null {
@@ -25,11 +29,17 @@ export function parseColor(value: string): Rgb | null {
   if (hex) {
     let h = hex[1];
     if (h.length === 3 || h.length === 4) h = h.split('').map((c) => c + c).join('');
-    if (h.length === 6 || h.length === 8) return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+    if (h.length === 6 || h.length === 8) {
+      const rgb = { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+      return h.length === 8 ? withAlpha(rgb, parseInt(h.slice(6, 8), 16) / 255) : rgb;
+    }
     return null;
   }
-  const rgb = /^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)/.exec(v);
-  if (rgb) return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) };
+  const rgb = /^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?/.exec(v);
+  if (rgb) {
+    const a = rgb[4] === undefined ? 1 : rgb[4].endsWith('%') ? parseFloat(rgb[4]) / 100 : Number(rgb[4]);
+    return withAlpha({ r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) }, a);
+  }
   const hsl = /^hsla?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%/.exec(v);
   if (hsl) return hslToRgb(Number(hsl[1]), Number(hsl[2]), Number(hsl[3]));
   return null;
@@ -94,8 +104,13 @@ export function isDarkTheme(): boolean {
   return /\bvscode-(dark|high-contrast)\b/.test(cls) && !/\bvscode-high-contrast-light\b/.test(cls);
 }
 
-function read(style: CSSStyleDeclaration, name: string, fallback: Rgb): Rgb {
-  return parseColor(style.getPropertyValue(`--vscode-${name}`)) ?? fallback;
+/**
+ * A theme colour, opaque: the engine tokens have no alpha, and VS Code themes give hovers and borders as a translucent
+ * white or black, which would turn solid. With `base`, such a colour is laid over it.
+ */
+function read(style: CSSStyleDeclaration, name: string, fallback: Rgb, base?: Rgb): Rgb {
+  const color = parseColor(style.getPropertyValue(`--vscode-${name}`)) ?? fallback;
+  return color.a !== undefined && base ? mix(color, base, color.a) : color;
 }
 
 /** Applies the VS Code theme to the engine tokens. Call once and on every theme change. */
@@ -107,22 +122,23 @@ export function applyTheme(): void {
   root.setAttribute('data-device', 'desktop');
 
   const surface = read(style, 'editor-background', dark ? { r: 30, g: 30, b: 30 } : { r: 255, g: 255, b: 255 });
-  const text = read(style, 'editor-foreground', dark ? { r: 212, g: 212, b: 212 } : { r: 30, g: 30, b: 30 });
-  const background = read(style, 'sideBar-background', shift(surface, dark ? -3 : -4));
-  const widget = read(style, 'editorWidget-background', shift(surface, dark ? 4 : -3));
-  const border = read(style, 'widget-border', read(style, 'panel-border', mix(text, surface, 0.18)));
-  const primary = read(style, 'focusBorder', read(style, 'button-background', { r: 0, g: 122, b: 204 }));
-  const primaryDark = read(style, 'button-hoverBackground', shift(primary, -8));
-  const primaryLight = read(style, 'textLink-foreground', shift(primary, 12));
-  const secondary = read(style, 'descriptionForeground', mix(text, surface, 0.7));
-  const muted = read(style, 'disabledForeground', mix(text, surface, 0.5));
-  const hover = read(style, 'list-hoverBackground', mix(text, surface, 0.08));
-  const active = read(style, 'toolbar-activeBackground', mix(text, surface, 0.14));
-  const danger = read(style, 'errorForeground', { r: 244, g: 71, b: 71 });
-  const warning = read(style, 'editorWarning-foreground', { r: 204, g: 167, b: 0 });
-  const info = read(style, 'editorInfo-foreground', primary);
-  const success = read(style, 'testing-iconPassed', read(style, 'terminal-ansiGreen', { r: 115, g: 201, b: 145 }));
-  const popoverBorder = read(style, 'editorWidget-border', border);
+  const over = (name: string, fallback: Rgb): Rgb => read(style, name, fallback, surface);
+  const text = over('editor-foreground', dark ? { r: 212, g: 212, b: 212 } : { r: 30, g: 30, b: 30 });
+  const background = over('sideBar-background', shift(surface, dark ? -3 : -4));
+  const widget = over('editorWidget-background', shift(surface, dark ? 4 : -3));
+  const border = over('widget-border', over('panel-border', mix(text, surface, 0.18)));
+  const primary = over('focusBorder', over('button-background', { r: 0, g: 122, b: 204 }));
+  const primaryDark = over('button-hoverBackground', shift(primary, -8));
+  const primaryLight = over('textLink-foreground', shift(primary, 12));
+  const secondary = over('descriptionForeground', mix(text, surface, 0.7));
+  const muted = over('disabledForeground', mix(text, surface, 0.5));
+  const hover = over('list-hoverBackground', mix(text, surface, 0.08));
+  const active = over('toolbar-activeBackground', mix(text, surface, 0.14));
+  const danger = over('errorForeground', { r: 244, g: 71, b: 71 });
+  const warning = over('editorWarning-foreground', { r: 204, g: 167, b: 0 });
+  const info = over('editorInfo-foreground', primary);
+  const success = over('testing-iconPassed', over('terminal-ansiGreen', { r: 115, g: 201, b: 145 }));
+  const popoverBorder = over('editorWidget-border', border);
   const scrollbar = style.getPropertyValue('--vscode-scrollbarSlider-background').trim();
 
   const set = (name: string, value: string): void => root.style.setProperty(name, value);
